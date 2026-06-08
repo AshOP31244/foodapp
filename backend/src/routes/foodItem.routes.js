@@ -6,7 +6,7 @@ import {
   updateFoodItem,
   deleteFoodItem,
   deleteAllFoodItems,
-} from "../controllers/foodItemController.js";
+} from "../controllers/foodItem.controller.js";
 
 const router = express.Router();
 

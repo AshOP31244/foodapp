@@ -1,7 +1,8 @@
 import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
-import foodItemRoutes from "./routes/foodItemRoutes.js";
+import foodItemRoutes from "./routes/foodItem.routes.js";
+import { initDB } from "./db.js";
 
 dotenv.config();
 
@@ -10,6 +11,8 @@ const PORT = process.env.PORT || 5000;
 
 app.use(cors());
 app.use(express.json());
+
+initDB();
 
 app.use("/api/fooditem", foodItemRoutes);
 

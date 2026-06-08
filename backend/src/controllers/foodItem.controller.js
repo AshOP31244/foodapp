@@ -37,6 +37,7 @@ export const createFoodItem = async (req, res) => {
 
     res.status(201).json(result.rows[0]);
   } catch (err) {
+    console.log(err);
     res.status(500).json({
       error: err.message,
     });
