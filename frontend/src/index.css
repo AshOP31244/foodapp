@@ -1,0 +1,157 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap");
+
+@import "tailwindcss";
+@layer base {
+  :root {
+    --radius: 0.75rem;
+    --bg-primary: #fdf9ed;
+    --bg-secondary: #fefdf8;
+    --text-primary: #1a1a1a;
+    --text-secondary: #5a5a5a;
+    --accent: #e8880a;
+    --accent-hover: #c96f00;
+    --border: #e8d9b0;
+    --card-shadow:
+      0 4px 24px rgba(26, 26, 26, 0.08), 0 1px 4px rgba(26, 26, 26, 0.04);
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: "DM Sans", sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-saffron-500 hover:bg-saffron-600 text-white font-medium px-5 py-2.5 rounded-lg transition-all duration-200 active:scale-95 shadow-sm;
+  }
+
+  .btn-secondary {
+    @apply bg-cream-200 hover:bg-cream-300 text-charcoal-800 font-medium px-5 py-2.5 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  .btn-danger {
+    @apply bg-ember-500 hover:bg-ember-600 text-white font-medium px-5 py-2.5 rounded-lg transition-all duration-200 active:scale-95;
+  }
+
+  .card {
+    @apply bg-white rounded-2xl border border-cream-200 shadow-[var(--card-shadow)] overflow-hidden;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-2.5 rounded-lg border border-cream-200 bg-white text-charcoal-800 
+           placeholder:text-gray-400 font-body text-sm
+           focus:outline-none focus:ring-2 focus:ring-saffron-400/40 focus:border-saffron-400
+           transition-all duration-200;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold text-charcoal-900;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4b896;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+}
+
+/* Texture overlay */
+.texture-bg::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C4A96B' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+.animate-delay-100 {
+  animation-delay: 0.1s;
+}
+.animate-delay-200 {
+  animation-delay: 0.2s;
+}
+.animate-delay-300 {
+  animation-delay: 0.3s;
+}
+.animate-delay-400 {
+  animation-delay: 0.4s;
+}
+
+@theme {
+  --color-saffron-50: #fff8e6;
+  --color-saffron-100: #ffefbf;
+  --color-saffron-200: #ffe08a;
+  --color-saffron-300: #ffd055;
+  --color-saffron-400: #ffc233;
+  --color-saffron-500: #f4a300;
+  --color-saffron-600: #d98d00;
+  --color-saffron-700: #b87400;
+  --color-saffron-800: #8f5900;
+  --color-saffron-900: #6b4200;
+
+  /* Cream */
+  --color-cream-50: #fffdf7;
+  --color-cream-100: #fff9eb;
+  --color-cream-200: #fef3d6;
+  --color-cream-300: #fde7b0;
+  --color-cream-400: #fbd987;
+  --color-cream-500: #f7c95e;
+  --color-cream-600: #d8aa46;
+  --color-cream-700: #b38834;
+  --color-cream-800: #8d6925;
+  --color-cream-900: #684c18;
+  /* Charcoal */
+  --color-charcoal-50: #f7f7f7;
+  --color-charcoal-100: #e3e3e3;
+  --color-charcoal-200: #c8c8c8;
+  --color-charcoal-300: #a4a4a4;
+  --color-charcoal-400: #818181;
+  --color-charcoal-500: #666666;
+  --color-charcoal-600: #515151;
+  --color-charcoal-700: #434343;
+  --color-charcoal-800: #2c2c2c;
+  --color-charcoal-900: #1a1a1a;
+  /* Ember */
+  --color-ember-50: #fff5f3;
+  --color-ember-100: #ffe3dd;
+  --color-ember-200: #ffc7ba;
+  --color-ember-300: #ffa08a;
+  --color-ember-400: #ff7757;
+  --color-ember-500: #e85d3f;
+  --color-ember-600: #c94428;
+  --color-ember-700: #a3351d;
+  --color-ember-800: #7f2917;
+  --color-ember-900: #5b1d10;
+  /* Fonts */
+  --font-body: "Poppins", sans-serif;
+  --font-heading: "Playfair Display", serif;
+  --font-display: "Cormorant Garamond", serif;
+}
